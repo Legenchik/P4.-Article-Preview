@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Картка статті | Практична робота №4</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700&display=swap" rel="stylesheet">
+
+</head>
+<body>
+
+  <main>
+    <article class="card">
+      <div class="card__image">
+        <img src="assets/images/blog_image.png" alt="Автомобіль Waymo на фоні напису Alphabet Ads">
+      </div>
+
+      <div class="card__content">
+        <h2 class="card__title">
+          Waymo Is A Trillion-Dollar Opportunity. Google Just Needs To Seize It
+        </h2>
+        <p class="card__description">
+          The self-driving tech unit is expanding but if Alphabet pushed harder, Waymo could dominate a new market with the potential to generate more revenue than its ad business.
+        </p>
+        
+        <div class="card__footer">
+          <div class="card__author">
+            <img class="card__author-avatar" src="assets/images/avatar-femail.png" alt="Аватар автора">
+            <div class="card__author-info">
+              <span class="card__author-name">Франчук Володимир</span>
+              <span class="card__author-date">01 Sept 2026</span>
+            </div>
+          </div>
+
+          <div class="share-container">
+            <button class="share-button" aria-label="Поширити статтю">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="13"><path fill="#6E8098" d="M15 6.495L8.766.014V3.88H7.441C3.33 3.88 0 7.039 0 10.936v2.049l.589-.612C2.59 10.294 5.422 9.11 8.39 9.11h.375v3.867L15 6.495z"/></svg>
+            </button>
+            <div class="share-menu">
+              <span>SHARE</span>
+              <a href="#" aria-label="Поширити у Facebook"><img src="assets/images/icon-facebook.png" alt="Facebook"></a>
+              <a href="#" aria-label="Поширити у Twitter"><img src="assets/images/icon-twitter.png" alt="Twitter"></a>
+              <a href="#" aria-label="Поширити у Pinterest"><img src="assets/images/icon-pinterest.png" alt="Pinterest"></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+</body>
+<style>
+:root {
+  --color-very-dark-grayish-blue: hsl(217, 19%, 35%);
+  --color-desaturated-dark-blue: hsl(214, 17%, 51%);
+  --color-grayish-blue: hsl(212, 23%, 69%);
+  --color-light-grayish-blue: hsl(210, 46%, 95%);
+  --font-family-main: 'Manrope', sans-serif;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family-main);
+  background-color: var(--color-light-grayish-blue);
+  font-size: 13px;
+  display: grid;
+  place-content: center;
+  min-height: 100vh;
+  padding: 1.5rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  max-width: 330px;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.card__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card__content {
+  padding: 2rem 2rem 1.25rem;
+}
+
+.card__title {
+  font-size: 1rem;
+  color: var(--color-very-dark-grayish-blue);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.card__description {
+  color: var(--color-desaturated-dark-blue);
+  line-height: 1.5;
+  margin-bottom: 2rem;
+}
+
+.card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+
+.card__author {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.card__author-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.card__author-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.card__author-name {
+  color: var(--color-very-dark-grayish-blue);
+  font-weight: var(--font-weight-bold);
+}
+
+.card__author-date {
+  color: var(--color-grayish-blue);
+}
+
+.share-container {
+  position: relative;
+}
+
+.share-button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background-color: var(--color-light-grayish-blue);
+  display: grid;
+  place-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: background-color 0.2s ease;
+}
+
+.share-menu {
+  position: absolute;
+  bottom: -1.25rem;
+  left: -2rem;
+  right: -2rem;
+  background-color: var(--color-very-dark-grayish-blue);
+  padding: 1.25rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.share-menu a img {
+  width: 20px;
+  height: 20px;
+}
+
+.share-menu span {
+  color: var(--color-grayish-blue);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+}
+
+
+.share-menu.active {
+  opacity: 1;
+  visibility: visible;
+  z-index: 5;
+}
+
+.share-button.active {
+  background-color: var(--color-desaturated-dark-blue);
+}
+.share-button.active svg path {
+  fill: white;
+}
+
+@media (min-width: 768px) {
+  .card {
+    display: grid;
+    grid-template-columns: 285px 1fr; 
+    max-width: 730px;
+    overflow: visible;
+  }
+
+  .card__image {
+    border-radius: 10px 0 0 10px;
+    overflow: hidden;
+  }
+
+  .card__content {
+    padding: 2rem 2.5rem;
+  }
+
+  .card__title {
+    font-size: 1.25rem;
+  }
+
+  .card__description {
+    margin-bottom: 1.25rem;
+  }
+
+  .share-menu {
+    all: unset;
+    position: absolute;
+    bottom: 125%; 
+    left: 50%;
+    transform: translateX(-50%);
+    
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 2rem;
+    background-color: var(--color-very-dark-grayish-blue);
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+  }
+  
+
+  .share-menu::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-top: 12px solid var(--color-very-dark-grayish-blue);
+  }
+
+  .share-menu.active {
+    opacity: 1;
+    visibility: visible;
+    z-index: 5;
+  }
+}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const shareButton = document.querySelector('.share-button');
+  const shareMenu = document.querySelector('.share-menu');
+  if (shareButton && shareMenu) {
+    shareButton.addEventListener('click', () => {
+      shareMenu.classList.toggle('active');
+      shareButton.classList.toggle('active');
+    });
+  }
+});
+</script>
+</html>
